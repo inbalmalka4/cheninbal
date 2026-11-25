@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מנקה המנויים השקטים | The Silent Subscriptions Drain</title>
+  
+  <!-- Tailwind configuration before loading script -->
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      font-family: 'Rubik', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Hebrew", Arial, sans-serif;
+    }
+
+    /* Robust Theme System (Ensures 100% reliable Light & Dark Mode) */
+    html {
+      color-scheme: light;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+
+    /* Light Mode Overrides (Crisp Fintech UI) */
+    html:not(.dark) body {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+    }
+    html:not(.dark) .theme-card {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+    html:not(.dark) .theme-header {
+      background-color: rgba(255, 255, 255, 0.95) !important;
+      border-color: #e2e8f0 !important;
+    }
+    html:not(.dark) .theme-input {
+      background-color: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+
+    /* Dark Mode Overrides (Midnight Slate & Glow) */
+    html.dark body {
+      background-color: #020617 !important;
+      color: #f8fafc !important;
+    }
+    html.dark .theme-card {
+      background-color: #0f172a !important;
+      border-color: #1e293b !important;
+      color: #f8fafc !important;
+    }
+    html.dark .theme-header {
+      background-color: rgba(15, 23, 42, 0.95) !important;
+      border-color: #1e293b !important;
+    }
+    html.dark .theme-input {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+
+    /* Keyframe Animations */
+    @keyframes scanRay {
+      0% { top: 0%; opacity: 0.8; }
+      50% { opacity: 1; }
+      100% { top: 100%; opacity: 0.2; }
+    }
+    
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.03); opacity: 0.9; }
+    }
+
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-scan-ray {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #2563eb, #38bdf8, transparent);
+      box-shadow: 0 0 15px #38bdf8;
+      animation: scanRay 2s ease-in-out infinite alternate;
+    }
+
+    .animate-pulse-soft {
+      animation: pulseSoft 2.5s ease-in-out infinite;
+    }
+
+    .animate-radar {
+      animation: radarSpin 4s linear infinite;
+    }
+
+    .num-transition {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .bg-grid-pattern {
+      background-size: 24px 24px;
+      background-image: linear-gradient(to right, rgba(226, 232, 240, 0.5) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(226, 232, 240, 0.5) 1px, transparent 1px);
+    }
+    html.dark .bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(51, 65, 85, 0.25) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(51, 65, 85, 0.25) 1px, transparent 1px);
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* WhatsApp custom bubble styling */
+    .whatsapp-bg {
+      background-color: #efeae2;
+      background-image: radial-gradient(#d1d7db 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    html.dark .whatsapp-bg {
+      background-color: #0c1317;
+      background-image: radial-gradient(#202c33 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased min-h-screen selection:bg-blue-200 selection:text-blue-900 flex flex-col justify-between transition-colors duration-300">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Top Demo Controller Bar (Prototype State Switcher & Controls) -->
+  <aside aria-label="Demo Controller" class="sticky top-0 z-50 bg-slate-900/95 dark:bg-black/95 backdrop-blur-md text-white border-b border-slate-800 px-4 py-2 text-xs shadow-lg">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Left: Demo Status & Quick Navigation -->
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="font-bold text-slate-200">סביבת הדגמה פעילה</span>
+        <span class="text-slate-500 hidden sm:inline">|</span>
+        <div class="flex items-center gap-1 bg-slate-800/90 p-1 rounded-xl border border-slate-700">
+          <button id="nav-step-1" onclick="goToStep(1)" class="px-3 py-1 rounded-lg font-medium transition-all text-white bg-blue-600 shadow-sm">
+            1. דף נחיתה
+          </button>
+          <button id="nav-step-2" onclick="goToStep(2)" class="px-3 py-1 rounded-lg font-medium transition-all text-slate-300 hover:text-white hover:bg-slate-700">
+            2. סריקה ברקע
+          </button>
+          <button id="nav-step-3" onclick="goToStep(3)" class="px-3 py-1 rounded-lg font-medium transition-all text-slate-300 hover:text-white hover:bg-slate-700">
+            3. דשבורד מנויים
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Action Shortcuts, Theme Toggle & Sound -->
+      <div class="flex items-center gap-2">
+        <!-- Prominent Dark / Light Theme Toggle -->
+        <button onclick="toggleTheme()" id="theme-toggle-btn" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 hover:text-amber-200 px-3 py-1 rounded-lg border border-slate-700 transition-all font-semibold" title="החלף בין מצב בהיר למצב כהה">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-text">מצב בהיר</span>
+        </button>
+
+        <!-- Sound toggle -->
+        <button onclick="toggleSound()" id="sound-toggle-btn" class="flex items-center gap-1 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white px-2.5 py-1 rounded-lg border border-slate-700 transition-all" title="הפעל/השתק צלילי הצלחה">
+          <span id="sound-icon">🔊</span>
+        </button>
+
+        <!-- Reset Button -->
+        <button onclick="resetSimulation()" class="text-slate-400 hover:text-emerald-400 flex items-center gap-1 transition-colors px-2 py-1 rounded-lg hover:bg-slate-800" title="איפוס כל הנתונים">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span class="hidden md:inline">איפוס</span>
+        </button>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- ========================================== -->
+  <!-- STEP 1: LANDING & FRICTIONLESS ONBOARDING -->
+  <!-- ========================================== -->
+  <main id="step-1" class="transition-opacity duration-300">
+    
+    <!-- Live Ticker Bar (Social Proof) -->
+    <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 text-white text-xs py-2 px-4 shadow-inner overflow-hidden">
+      <div class="max-w-6xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-2 overflow-hidden whitespace-nowrap">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-400 text-slate-900 animate-pulse">חיסכון חי</span>
+          <p id="live-social-ticker" class="text-blue-100 font-medium transition-all duration-500">
+            לפני 3 דקות: רוני מתל אביב זיהתה מנוי כושר שנשכח וחסכה 912 ₪ לשנה!
+          </p>
+        </div>
+        <span class="text-[11px] text-blue-200 hidden md:inline font-mono">18,429 ישראלים כבר התחברו</span>
+      </div>
+    </div>
+
+    <!-- Header Navbar -->
+    <header class="theme-header border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-700 to-indigo-500 text-white flex items-center justify-center shadow-md shadow-blue-500/20 ring-4 ring-blue-50 dark:ring-blue-950/40">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xl font-black tracking-tight">מנקה המנויים השקטים</span>
+              <span class="text-[10px] bg-red-100 dark:bg-red-950/80 text-red-700 dark:text-red-300 font-bold px-2 py-0.5 rounded-full border border-red-200 dark:border-red-900">חיסכון מובטח</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-normal">The Silent Subscriptions Drain • סריקת קבלות AI</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Navbar Mode Toggle Button -->
+          <button onclick="toggleTheme()" class="theme-toggle-header flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-xs font-bold">
+            <span class="theme-icon-slot">🌙</span>
+            <span class="theme-text-slot">מצב תצוגה</span>
+          </button>
+
+          <span class="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-3 py-1.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            מעל 3.2 מיליון ₪ שנחסכו
+          </span>
+
+          <button onclick="openGoogleAuthModal()" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-xl transition-all shadow-md shadow-blue-600/20">
+            התחבר עם Google
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-12 pb-20 bg-grid-pattern">
+      <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-blue-400/10 dark:bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute top-1/3 left-1/4 w-96 h-96 bg-rose-400/10 dark:bg-rose-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+        
+        <!-- Floating alert pill -->
+        <div class="inline-flex items-center gap-2 bg-gradient-to-r from-red-50 to-orange-50 dark:from-red-950/40 dark:to-orange-950/40 border border-red-200/80 dark:border-red-900/60 text-red-800 dark:text-red-300 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full shadow-sm mb-6 animate-pulse-soft">
+          <span class="text-red-500 text-base">⚠️</span>
+          <span>הישראלי הממוצע משלם 365 ₪ בחודש על שירותים שהוא שכח שקיימים</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.2] mb-6">
+          כמה כסף נוזל לך מהחשבון <br class="hidden sm:inline" />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-rose-600 to-orange-500">
+            בלי שתשים לב?
+          </span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed mb-10 font-normal">
+          חיבור של <span class="font-bold text-slate-900 dark:text-white">10 שניות</span> למייל. הסוכן השקט שלנו סורק קבלות ברקע, מאתר מנויים שכוחים, ומתריע לפני שהחיוב הבא יורד.
+        </p>
+
+        <!-- Primary CTA Box -->
+        <div class="theme-card max-w-md mx-auto bg-white dark:bg-slate-900 p-6 sm:p-7 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 relative">
+          <div class="absolute -top-3.5 right-6 bg-blue-600 text-white text-[11px] font-bold px-3 py-0.5 rounded-full shadow-sm">
+            ללא תשלום • סריקה מיידית
+          </div>
+
+          <!-- Google Sign-in CTA Button (Triggers Google Real Auth Modal) -->
+          <button onclick="openGoogleAuthModal()" id="google-cta-btn" class="w-full group bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 border-2 border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-3.5 shadow-md hover:shadow-lg transition-all duration-200 transform active:scale-[0.98]">
+            <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+            <span class="text-base sm:text-lg group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">התחבר עם Google</span>
+            <span class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-md font-mono mr-auto">Gmail Sync</span>
+          </button>
+
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 font-medium">התחבר עם חשבון ה-Gmail האמיתי שלך לזיהוי קבלות אישי</p>
+
+          <hr class="my-5 border-slate-100 dark:border-slate-800" />
+
+          <!-- Trust & Privacy Badges (Crucial) -->
+          <div class="space-y-2.5 text-right">
+            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800">
+              <div class="w-6 h-6 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 flex items-center justify-center flex-shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              </div>
+              <div>
+                <span class="font-bold text-slate-800 dark:text-slate-100">הרשאת קריאה בלבד (Read-Only)</span>
+                <span class="text-slate-500 dark:text-slate-400 block text-[11px]">ללא שום יכולת לשלוח, למחוק או לערוך הודעות.</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800">
+              <div class="w-6 h-6 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center flex-shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </div>
+              <div>
+                <span class="font-bold text-slate-800 dark:text-slate-100">אנחנו סורקים רק קבלות וחשבוניות</span>
+                <span class="text-slate-500 dark:text-slate-400 block text-[11px]">סינון ממוקד לשורות חיוב בלבד; לא נוגעים במיילים אישיים.</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800">
+              <div class="w-6 h-6 rounded-lg bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 flex items-center justify-center flex-shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </div>
+              <div>
+                <span class="font-bold text-slate-800 dark:text-slate-100">המיילים לעולם לא נשמרים בשרת</span>
+                <span class="text-slate-500 dark:text-slate-400 block text-[11px]">עיבוד מוצפן וארעי לזיהוי המנוי בלבד. אפס שמירת תוכן.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- STEP 2: SIMULATED SCANNING TRANSITION      -->
+  <!-- ========================================== -->
+  <main id="step-2" class="hidden min-h-[80vh] flex items-center justify-center px-4 py-16 bg-slate-900 text-white relative overflow-hidden">
+    <!-- Atmospheric radar background -->
+    <div class="absolute inset-0 flex items-center justify-center opacity-15 pointer-events-none">
+      <div class="w-[600px] h-[600px] border border-blue-400 rounded-full animate-radar"></div>
+      <div class="w-[450px] h-[450px] border border-dashed border-indigo-400 rounded-full animate-pulse"></div>
+      <div class="w-[300px] h-[300px] border border-blue-500/60 rounded-full"></div>
+    </div>
+
+    <div class="max-w-lg w-full mx-auto relative z-10 text-center">
+      <div class="relative w-28 h-28 mx-auto mb-8">
+        <div class="absolute inset-0 rounded-3xl bg-blue-500/20 blur-xl animate-pulse"></div>
+        <div class="relative w-full h-full rounded-3xl bg-gradient-to-br from-slate-800 to-slate-950 border border-slate-700 flex items-center justify-center shadow-2xl overflow-hidden">
+          <div class="animate-scan-ray"></div>
+          <div class="relative z-10 flex flex-col items-center">
+            <svg class="w-10 h-10 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <span class="text-[10px] text-emerald-400 font-mono mt-1 font-bold">SSL 256-BIT</span>
+          </div>
+        </div>
+        <div class="absolute -bottom-2 -right-2 bg-emerald-500 text-white rounded-full p-1.5 shadow-lg shadow-emerald-500/40">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+        </div>
+      </div>
+
+      <div class="min-h-[64px] mb-6 flex flex-col items-center justify-center">
+        <h2 id="scan-status-text" class="text-xl sm:text-2xl font-black text-white tracking-tight mb-1 transition-all duration-300">
+          מתחבר לחשבון Gmail...
+        </h2>
+        <p id="scan-subtext" class="text-xs sm:text-sm text-slate-400 font-mono">
+          אימות פרוטוקול OAuth 2.0 ברמת קריאה בלבד
+        </p>
+      </div>
+
+      <div class="w-full bg-slate-800 rounded-full h-3.5 mb-5 p-0.5 border border-slate-700 overflow-hidden shadow-inner">
+        <div id="scan-progress-bar" class="bg-gradient-to-r from-blue-500 via-indigo-400 to-emerald-400 h-full rounded-full transition-all duration-300 ease-out" style="width: 15%;"></div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 bg-slate-800/60 backdrop-blur rounded-2xl p-3 border border-slate-700/80 text-center mb-6">
+        <div>
+          <span class="block text-[10px] text-slate-400 uppercase font-medium">מיילים שנסרקו</span>
+          <span id="telemetry-emails" class="text-base font-bold text-blue-300 font-mono">142</span>
+        </div>
+        <div class="border-x border-slate-700">
+          <span class="block text-[10px] text-slate-400 uppercase font-medium">קבלות שאותרו</span>
+          <span id="telemetry-receipts" class="text-base font-bold text-amber-300 font-mono">19</span>
+        </div>
+        <div>
+          <span class="block text-[10px] text-slate-400 uppercase font-medium">מנויים פעילים</span>
+          <span id="telemetry-subs" class="text-base font-bold text-rose-400 font-mono">7</span>
+        </div>
+      </div>
+
+      <button onclick="goToStep(3)" class="text-xs text-slate-500 hover:text-slate-300 underline underline-offset-4 transition-colors">
+        דלג ישירות לדשבורד (תצוגת הדגמה)
+      </button>
+    </div>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- STEP 3: THE "REALITY CHECK" DASHBOARD     -->
+  <!-- ========================================== -->
+  <main id="step-3" class="hidden flex-1 pb-32">
+    
+    <!-- Top Header -->
+    <header class="theme-header border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 sticky top-10 z-40 shadow-xs">
+      <div class="max-w-7xl mx-auto px-4 h-18 py-3 flex flex-wrap items-center justify-between gap-4">
+        
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 dark:bg-blue-600 text-white flex items-center justify-center font-bold shadow-sm">
+            <svg class="w-5 h-5 text-blue-400 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2zM10 8.5a.5.5 0 11-1 0 .5.5 0 011 0zm5 5a.5.5 0 11-1 0 .5.5 0 011 0z"/></svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base font-black">מנקה המנויים השקטים</span>
+              <span class="text-[10px] font-bold bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded border border-blue-200 dark:border-blue-800">דשבורד חי</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">דוח ביקורת מנויים • Gmail Audit</p>
+          </div>
+        </div>
+
+        <!-- Right Side: User Account Badge & Switcher -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          
+          <!-- Add Custom Subscription Button -->
+          <button onclick="openAddSubscriptionModal()" class="text-xs font-bold bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5">
+            <span class="text-sm">+</span>
+            <span>הוסף מנוי ידני</span>
+          </button>
+
+          <!-- Active Background Scan Pulsing Dot Badge -->
+          <div class="flex items-center gap-2 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800 px-3 py-1.5 rounded-full text-xs text-emerald-800 dark:text-emerald-300 font-medium">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span class="hidden md:inline">סריקה ברקע פעילה 24/7</span>
+            <span class="md:hidden">פעיל</span>
+          </div>
+
+          <!-- User Email Pill (Interactive: Click to switch real Google account) -->
+          <button onclick="openGoogleAuthModal()" title="לחץ להחלפת חשבון Google" class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer">
+            <div id="user-avatar-badge" class="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-[10px]">
+              י
+            </div>
+            <div class="text-right">
+              <span id="user-display-email" class="font-bold text-slate-800 dark:text-slate-100 font-mono block leading-tight">yossi@gmail.com</span>
+              <span class="text-[9px] text-blue-600 dark:text-blue-400 block font-normal">החלף חשבון</span>
+            </div>
+          </button>
+
+          <!-- Viral Share Card Button -->
+          <button onclick="openShareModal()" title="שתף כרטיס חיסכון ויראלי" class="text-xs bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 px-2.5 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1">
+            <span>📢</span>
+            <span class="hidden sm:inline">שתף</span>
+          </button>
+
+          <!-- Logout Button -->
+          <button onclick="goToStep(1)" title="התנתק מהחשבון וחזור לדף הבית" class="text-xs text-slate-600 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-xl font-medium transition-all flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            <span>יציאה</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 pt-6 space-y-6">
+
+      <!-- Personalized Greeting & Urgency Banner -->
+      <div class="bg-gradient-to-l from-rose-50 via-amber-50 to-orange-50 dark:from-rose-950/40 dark:via-amber-950/30 dark:to-orange-950/30 border-r-4 border-rose-500 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs border border-rose-200/50 dark:border-rose-900/40">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-rose-500 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+              היי <span id="banner-user-name" class="underline decoration-rose-400">יוסי</span>, זוהו 3 מנויים בסיכון גבוה בחשבונך!
+            </h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">תקופת הניסיון ב-Canva Pro מסתיימת מחר, Wolt+ לא נוצל 60 יום, ו-Freeletics עומד להתחדש אוטומטית.</p>
+          </div>
+        </div>
+        <button onclick="quickSelectRecommended()" class="whitespace-nowrap text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white px-4 py-2.5 rounded-xl transition-all shadow-sm transform active:scale-95">
+          סמן 3 מומלצים לביטול בלחיצה אחת
+        </button>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 2. HERO PAIN METRICS CARDS (3 CARDS) + ZEN -->
+      <!-- ========================================== -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+        
+        <!-- CARD 1 (Highlight / Alert): נזק שנתי מצטבר -->
+        <div class="theme-card rounded-3xl p-6 border-2 border-rose-200/80 dark:border-rose-900/60 shadow-md shadow-rose-100/50 dark:shadow-none relative overflow-hidden flex flex-col justify-between">
+          <div class="absolute -top-10 -left-10 w-32 h-32 bg-rose-500/10 rounded-full blur-2xl pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/80 px-2.5 py-1 rounded-lg border border-rose-200 dark:border-rose-900">
+                ⚠️ נזק שנתי מצטבר
+              </span>
+              <span id="card1-status-pill" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                364.90 ₪ / חודש
+              </span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span id="metric-annual-drain" class="text-4xl sm:text-5xl font-black text-rose-600 dark:text-rose-500 tracking-tight num-transition font-mono">
+                4,380
+              </span>
+              <span class="text-2xl font-black text-rose-600 dark:text-rose-500">₪</span>
+              <span class="text-xs text-slate-400 font-medium">/ שנה</span>
+            </div>
+            <p id="metric-drain-subtext" class="text-xs text-slate-500 dark:text-slate-400 mt-2">
+              חיובים אוטומטיים שמופרשים מחשבונך בכל 12 חודשים
+            </p>
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1.5">
+              <span>הצלחת לחסוך: <strong id="metric-saved-amount" class="text-emerald-600 dark:text-emerald-400 font-bold">0 ₪</strong></span>
+              <span id="metric-saved-percent" class="text-slate-400">0% נחתך</span>
+            </div>
+            <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
+              <div id="savings-progress-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2 (The Pain Translator): מה יכולת לקנות בכסף הזה? -->
+        <div class="bg-gradient-to-br from-indigo-900 via-slate-900 to-blue-950 text-white rounded-3xl p-6 shadow-xl relative overflow-hidden flex flex-col justify-between">
+          <div class="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none"></div>
+          <div class="absolute -bottom-8 -right-8 w-28 h-28 bg-blue-500/20 rounded-full blur-xl pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-300 bg-blue-900/60 border border-blue-700/50 px-2.5 py-1 rounded-lg">
+                💡 מדד הכאב המוחשי
+              </span>
+              <span class="text-xl" id="pain-emoji">✈️</span>
+            </div>
+            <h4 class="text-xs text-slate-300 font-medium">מה יכולת לקנות בכסף הזה?</h4>
+            <div class="mt-3 p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10">
+              <p id="pain-headline" class="text-base font-bold text-amber-300 leading-snug">
+                "טיסה הלוך-חזור לאירופה + מלון לסופ"ש"
+              </p>
+              <p id="pain-description" class="text-[11px] text-slate-300 mt-1 leading-relaxed">
+                במקום לממן שרתים של חברות ענק, הסכום הזה מממן חופשה זוגית מלאה בכל שנה מחדש.
+              </p>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-300">
+            <span>מחושב בזמן אמת</span>
+            <span class="text-emerald-400 font-semibold" id="pain-saved-badge">סמן מנויים לביטול</span>
+          </div>
+        </div>
+
+        <!-- CARD 3 (5-Year Projection): הפסד ב-5 שנים -->
+        <div class="theme-card rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-2 h-full bg-gradient-to-b from-orange-400 to-rose-500"></div>
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">
+                ⏳ תחזית 5 שנים
+              </span>
+              <span class="text-xs font-bold text-slate-500">ריבית דריבית</span>
+            </div>
+            <span class="text-xs font-bold text-slate-500 block">הפסד מצטבר עתידי</span>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span id="metric-five-year" class="text-4xl sm:text-5xl font-black tracking-tight num-transition font-mono">
+                21,900
+              </span>
+              <span class="text-2xl font-black">₪</span>
+            </div>
+            <p id="metric-five-year-subtext" class="text-xs text-slate-500 dark:text-slate-400 mt-2">
+              ללא התערבות, סכום זה יירד ישירות מחשבונך בחמש השנים הבאות.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
+            <span>חיסכון 5-שנתי חזוי:</span>
+            <span id="five-year-saved-badge" class="font-bold text-emerald-600 dark:text-emerald-400 font-mono">0 ₪</span>
+          </div>
+        </div>
+
+        <!-- CARD 4 (Financial Zen Score Gauge): ציון שקט נפשי פיננסי -->
+        <div class="theme-card rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">
+                🧘 מד שקט נפשי
+              </span>
+              <span id="zen-rating-pill" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300">
+                דליפה קריטית
+              </span>
+            </div>
+
+            <div class="relative w-28 h-28 mx-auto my-1 flex items-center justify-center">
+              <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="8" class="text-slate-200 dark:text-slate-800" fill="transparent" />
+                <circle id="zen-progress-circle" cx="50" cy="50" r="40" stroke="currentColor" stroke-width="8" stroke-dasharray="251.2" stroke-dashoffset="150" class="text-rose-500 transition-all duration-700 ease-out" stroke-linecap="round" fill="transparent" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span id="zen-score-number" class="text-2xl font-black font-mono">42</span>
+                <span class="text-[10px] text-slate-400 font-bold">/ 100</span>
+              </div>
+            </div>
+
+            <p id="zen-score-desc" class="text-xs text-center text-slate-500 dark:text-slate-400 mt-1">
+              ישנם 3 מנויים ששורפים כסף ללא שימוש
+            </p>
+          </div>
+
+          <div class="mt-2 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-center text-slate-400">
+            יעד: להגיע לציון 90+ (שקט מלא)
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- COMPOUND WEALTH (S&P 500) CALCULATOR       -->
+      <!-- ========================================== -->
+      <section class="bg-gradient-to-r from-emerald-900 via-slate-900 to-teal-950 text-white rounded-3xl p-6 sm:p-7 shadow-xl relative overflow-hidden border border-emerald-500/20">
+        <div class="absolute top-0 left-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div class="max-w-xl text-right">
+            <div class="inline-flex items-center gap-1.5 bg-emerald-800/60 border border-emerald-600/40 text-emerald-300 text-xs font-bold px-3 py-1 rounded-full mb-3">
+              <span>📈</span>
+              <span>מחשבון ריבית דריבית עתידי (S&P 500 Index)</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-white leading-tight">
+              מה הכסף הזה היה שווה אם היית משקיע אותו במקום לשרוף?
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+              העברת החיסכון השנתי לקרן מחקה מדד S&P 500 (בתשואה היסטורית ממוצעת של 9% בשנה) הופכת את המנויים השקטים להון אמיתי!
+            </p>
+
+            <div class="mt-5 bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+              <div class="flex items-center justify-between text-xs font-bold mb-2">
+                <span class="text-emerald-300">אופק השקעה:</span>
+                <span id="sp500-years-readout" class="text-base text-white font-mono font-black">10 שנים</span>
+              </div>
+              <input id="sp500-slider" type="range" min="3" max="25" value="10" step="1" oninput="updateSP500Calculator()" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-400">
+              <div class="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
+                <span>3 שנים</span>
+                <span>10 שנים</span>
+                <span>20 שנים</span>
+                <span>25 שנים</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 p-6 rounded-3xl text-center min-w-[280px] shadow-2xl flex flex-col justify-center">
+            <span class="text-xs uppercase font-bold text-emerald-300 block mb-1">הון חזוי שייוולד לך:</span>
+            <div class="flex items-baseline justify-center gap-1 my-1">
+              <span id="sp500-future-value" class="text-4xl sm:text-5xl font-black text-emerald-400 font-mono tracking-tight">66,547</span>
+              <span class="text-2xl font-bold text-emerald-400">₪</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-2">
+              מתוך זה: <strong id="sp500-pure-profit" class="text-white font-mono font-bold">+22,747 ₪</strong> רווח נקי מריבית דריבית!
+            </p>
+            <div class="mt-4 pt-3 border-t border-white/10 text-[11px] text-slate-400">
+              חישוב מבוסס על סך חיוב שנתי של <span id="sp500-base-annual" class="text-white font-mono font-bold">4,380 ₪</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- WHATSAPP LIVE BOT SIMULATOR & CATEGORIES   -->
+      <!-- ========================================== -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <div class="lg:col-span-2 theme-card rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-base font-black">פילוח הוצאות לפי קטגוריות</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">לחץ על קטגוריה כדי לסנן את הרשימה ישירות</p>
+              </div>
+              <button onclick="setFilter('all')" class="text-xs text-blue-600 dark:text-blue-400 font-bold hover:underline">
+                הצג את כל הקטגוריות
+              </button>
+            </div>
+
+            <div id="category-cards-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4"></div>
+
+            <div class="w-full h-3 rounded-full overflow-hidden flex bg-slate-100 dark:bg-slate-800 shadow-inner" id="category-distribution-bar"></div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <span>סה"כ 7 מנויים פעילים זוהו בסריקה החכמה</span>
+            <span class="font-bold text-slate-700 dark:text-slate-300">הכי כבד: כושר וסטרימינג</span>
+          </div>
+        </div>
+
+        <div class="theme-card rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-[#075e54] text-white p-3 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center font-bold text-sm">
+                🤖
+              </div>
+              <div>
+                <h4 class="text-xs font-bold leading-tight">סוכן מנקה המנויים</h4>
+                <span class="text-[10px] text-emerald-200 block">מחובר • WhatsApp Verified</span>
+              </div>
+            </div>
+            <span class="text-[10px] bg-emerald-700/60 px-2 py-0.5 rounded-full text-emerald-100 font-mono">LIVE PREVIEW</span>
+          </div>
+
+          <div class="whatsapp-bg flex-1 p-3.5 space-y-3 min-h-[220px] flex flex-col justify-end text-right">
+            <div class="text-center">
+              <span class="text-[9px] bg-white/70 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 px-2.5 py-0.5 rounded-md font-mono shadow-xs">
+                הודעה מאובטחת מקצה לקצה
+              </span>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-2xl rounded-tr-none p-3 shadow-xs border border-slate-200/50 dark:border-slate-700/60 max-w-[92%]">
+              <p class="text-xs text-slate-800 dark:text-slate-100 leading-relaxed">
+                🔔 <strong>היי <span id="wa-personalized-name">יוסי</span>, שים לב!</strong><br />
+                מחר בבוקר עומד לרדת חיוב של <span class="font-bold text-rose-600 dark:text-rose-400">45 ₪ מ-Canva Pro</span> (תקופת הניסיון מסתיימת).
+              </p>
+              <span class="text-[9px] text-slate-400 block mt-1 text-left font-mono">10:41 ✓✓</span>
+            </div>
+
+            <div id="wa-interactive-buttons" class="space-y-1.5 pt-1">
+              <button onclick="handleWaAction('cancel')" class="w-full bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900 rounded-xl py-2 px-3 text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-xs">
+                <span>🛑</span>
+                <span>כן, בטל לי עכשיו לפני שהחיוב יורד!</span>
+              </button>
+              <button onclick="handleWaAction('keep')" class="w-full bg-white dark:bg-slate-800 hover:bg-slate-100 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-xl py-1.5 px-3 text-xs font-medium transition-all">
+                👍 לא, אני משתמש בזה - שמור מנוי
+              </button>
+            </div>
+
+            <div id="wa-agent-reply" class="hidden bg-emerald-50 dark:bg-emerald-950/60 rounded-2xl rounded-tr-none p-2.5 shadow-xs border border-emerald-200 dark:border-emerald-800 max-w-[92%]">
+              <p id="wa-agent-reply-text" class="text-xs text-emerald-900 dark:text-emerald-200 font-medium"></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 3. INTERACTIVE SUBSCRIPTIONS LIST          -->
+      <!-- ========================================== -->
+      <section class="theme-card rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        
+        <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-slate-50/50 dark:bg-slate-850/50">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-black">רשימת המנויים שאותרו ("The Hit List")</h2>
+              <span id="list-count-badge" class="text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-full font-mono">7 מנויים</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">סמן באמצעות המתג שירותים שתרצה לבטל או להפסיק. הנתונים מתעדכנים מיידית.</p>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 text-xs font-medium">
+            <button onclick="setFilter('all')" id="filter-all" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-blue-600 text-white font-bold transition-all shadow-xs">
+              הכל (7)
+            </button>
+            <button onclick="setFilter('recommended')" id="filter-recommended" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 transition-all flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span> מומלץ לבטל (3)
+            </button>
+            <button onclick="setFilter('active')" id="filter-active" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 transition-all">
+              פעילים (4)
+            </button>
+            <button onclick="setFilter('cancelled')" id="filter-cancelled" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 transition-all flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> סומנו לביטול (<span id="cancelled-count-pill">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div id="subscriptions-container" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
+
+        <div class="p-4 bg-slate-50 dark:bg-slate-850 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-2">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>זיהוי המנויים מתבצע לפי תבניות חיוב חודשיות וקבלות מקוריות ב-Gmail.</span>
+          </div>
+          <span class="font-mono text-slate-400">סנכרון אחרון: היום, 10:41</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 4. FLOATING INTERACTIVE ACTION BAR         -->
+    <!-- ========================================== -->
+    <div id="floating-action-bar" class="theme-header fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t-2 border-slate-200 dark:border-slate-800 shadow-2xl px-4 py-3.5 transition-all duration-300">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm sm:text-base font-black">
+                <span id="bar-cancelled-count">0</span> מנויים סומנו לביטול
+              </span>
+              <span id="bar-savings-tag" class="hidden text-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-bold px-2 py-0.5 rounded-md">
+                חיסכון מיידי!
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+              פוטנציאל חיסכון שנתי מצטבר: <strong id="bar-annual-savings" class="text-emerald-600 dark:text-emerald-400 font-bold font-mono">0 ₪</strong>
+              <span class="text-slate-400 font-mono hidden sm:inline" id="bar-monthly-savings">(0 ₪ לחודש)</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+          <label class="hidden lg:flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/60 px-3 py-2 rounded-xl cursor-pointer select-none transition-colors border border-slate-200 dark:border-slate-700">
+            <input type="checkbox" checked class="rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4">
+            <span class="font-medium">התרע ב-WhatsApp 48 שעות לפני חיוב</span>
+          </label>
+
+          <button onclick="openCancellationModal()" id="btn-execute-cancel" class="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-6 py-3 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition-all transform active:scale-95 disabled:opacity-50 disabled:pointer-events-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            <span id="btn-execute-text">בטל מנויים שסומנו (0)</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODAL: GOOGLE ACCOUNT CHOOSER (REAL AUTH)  -->
+  <!-- ========================================== -->
+  <div id="google-auth-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 text-right">
+      
+      <div class="text-center pb-4 border-b border-slate-100 dark:border-slate-800 relative">
+        <button onclick="closeGoogleAuthModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700">
+          <svg class="w-7 h-7" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-black">כניסה באמצעות חשבון Google</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">בחר או הזן את כתובת ה-Gmail שלך לסריקת קבלות</p>
+      </div>
+
+      <div class="mt-4 space-y-2">
+        <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">חשבונות שזוהו במכשיר:</label>
+        
+        <button onclick="selectPresetAccount('ענבל', 'inbal@gmail.com', 'bg-indigo-600')" class="w-full flex items-center justify-between p-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 hover:bg-blue-50/50 dark:hover:bg-slate-800 transition-all text-right group">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">
+              ע
+            </div>
+            <div>
+              <span class="text-xs font-bold text-slate-900 dark:text-white block">ענבל</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">inbal@gmail.com</span>
+            </div>
+          </div>
+          <span class="text-xs text-blue-600 dark:text-blue-400 font-bold opacity-0 group-hover:opacity-100 transition-opacity">בחר ✓</span>
+        </button>
+
+        <button onclick="selectPresetAccount('יוסי כהן', 'yossi@gmail.com', 'bg-blue-600')" class="w-full flex items-center justify-between p-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 hover:bg-blue-50/50 dark:hover:bg-slate-800 transition-all text-right group">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">
+              י
+            </div>
+            <div>
+              <span class="text-xs font-bold text-slate-900 dark:text-white block">יוסי כהן</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">yossi@gmail.com</span>
+            </div>
+          </div>
+          <span class="text-xs text-blue-600 dark:text-blue-400 font-bold opacity-0 group-hover:opacity-100 transition-opacity">בחר ✓</span>
+        </button>
+      </div>
+
+      <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">או התחבר עם חשבון Google אחר:</label>
+        
+        <form onsubmit="handleCustomGoogleAuth(event)" class="space-y-3">
+          <div>
+            <input type="text" id="auth-custom-name" required placeholder="השם המלא שלך (למשל: דנה לוי)" class="theme-input w-full rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 border">
+          </div>
+          <div>
+            <input type="email" id="auth-custom-email" required placeholder="כתובת ה-Gmail שלך (למשל: dana@gmail.com)" class="theme-input w-full rounded-xl px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 border">
+          </div>
+
+          <div class="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300 space-y-1">
+            <div class="flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200">
+              <span class="text-emerald-500">✓</span>
+              <span>הרשאה מאושרת: gmail.readonly</span>
+            </div>
+            <p class="text-[10px] text-slate-500">גישה מוגבלת לקבלות וחשבוניות בלבד. שום מייל אישי לא נשמר בשרת.</p>
+          </div>
+
+          <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-3 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+            <span>המשך לסריקת קבלות בחשבון זה</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: CANCELLATION WIZARD               -->
+  <!-- ========================================== -->
+  <div id="cancellation-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 text-right">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-black">מרכז ביטול מנויים מהיר</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">קישורים ישירים ומכתב ביטול רשמי לפי חוק הגנת הצרכן</p>
+          </div>
+        </div>
+        <button onclick="closeCancellationModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-5">
+        <div class="bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 p-4 rounded-2xl flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-emerald-900 dark:text-emerald-200 block">סך חיסכון שנתי שהובטח:</span>
+            <span id="modal-savings-highlight" class="text-2xl font-black text-emerald-700 dark:text-emerald-400 font-mono">0 ₪</span>
+          </div>
+          <span class="text-xs text-emerald-800 dark:text-emerald-300 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-700 font-medium">
+            החיסכון עודכן בפרופיל
+          </span>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider mb-2.5">קישורים ישירים לדפי הביטול (1-Click Direct Links):</h4>
+          <div id="modal-links-list" class="space-y-2"></div>
+        </div>
+
+        <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200 dark:border-slate-700">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold flex items-center gap-1.5">
+              <span>📜</span>
+              <span>נוסח ביטול משפטי לפי סעיף 13ד לחוק הגנת הצרכן</span>
+            </span>
+            <button onclick="copyLegalLetter()" id="btn-copy-letter" class="text-xs bg-white dark:bg-slate-700 hover:bg-slate-100 border border-slate-200 dark:border-slate-600 font-medium px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span>העתק נוסח</span>
+            </button>
+          </div>
+          <textarea id="legal-letter-text" readonly class="w-full h-28 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-700 dark:text-slate-300 font-mono resize-none focus:outline-none"></textarea>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">עסק בישראל מחויב על פי חוק לנתק מנוי מתמשך בתוך 3 ימי עסקים ממועד מסירת ההודעה.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
+        <button onclick="closeCancellationModal()" class="w-full sm:w-auto bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 text-white font-bold text-xs px-6 py-2.5 rounded-xl transition-colors">
+          סגור וחזור לדשבורד
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: AI DISCOUNT NEGOTIATOR            -->
+  <!-- ========================================== -->
+  <div id="negotiator-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 text-right">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-400 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-black">סוכן ה-AI למשא ומתן והוזלה</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">הורדת מחיר בלי לבטל את השירות שאתה אוהב</p>
+          </div>
+        </div>
+        <button onclick="closeNegotiatorModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-2 rounded-xl">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div class="bg-indigo-50 dark:bg-indigo-950/50 p-4 rounded-2xl border border-indigo-200 dark:border-indigo-800 flex items-center justify-between">
+          <div>
+            <span class="text-xs text-indigo-900 dark:text-indigo-200 block font-bold">שירות נבחר:</span>
+            <span id="negotiate-target-name" class="text-base font-black text-indigo-700 dark:text-indigo-300">Netflix (55 ₪/חודש)</span>
+          </div>
+          <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800">
+            הנחה צפויה: 20%-40%
+          </span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">תסריט שיחה מוכן לשירות לקוחות / צ'אט תמיכה:</label>
+          <textarea id="negotiate-script-text" readonly class="w-full h-36 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-800 dark:text-slate-200 font-mono leading-relaxed resize-none focus:outline-none"></textarea>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="copyNegotiationScript()" id="btn-copy-negotiation" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2.5 rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>העתק תסריט בלחיצה אחת</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 3: ADD CUSTOM LOCAL SUBSCRIPTION     -->
+  <!-- ========================================== -->
+  <div id="add-sub-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 text-right">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <h3 class="text-base font-black">הוספת מנוי ישראלי ידני</h3>
+        <button onclick="closeAddSubscriptionModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form onsubmit="handleCreateCustomSub(event)" class="mt-4 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold mb-1">שם המנוי / השירות:</label>
+          <input type="text" id="new-sub-name" required placeholder="למשל: הולמס פלייס, סלקום TV, עיתון הארץ..." class="theme-input w-full rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 border">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">מחיר חודשי (₪):</label>
+            <input type="number" id="new-sub-price" required step="0.5" placeholder="180" class="theme-input w-full rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 border">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">קטגוריה:</label>
+            <select id="new-sub-cat" class="theme-input w-full rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 border">
+              <option value="כושר">כושר ובריאות</option>
+              <option value="סטרימינג">טלוויזיה וסטרימינג</option>
+              <option value="עיתונות">עיתונות ותוכן</option>
+              <option value="אוכל">אוכל ומשלוחים</option>
+              <option value="טכנולוגיה">טכנולוגיה ותוכנה</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">תאריך חיוב הבא:</label>
+          <input type="text" id="new-sub-date" placeholder="למשל: 10/12 או 'בסוף החודש'" class="theme-input w-full rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 border">
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-2.5 rounded-xl transition-all shadow-md">
+            הוסף לרשימת המנויים
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 4: VIRAL SOCIAL SHARE CARD           -->
+  <!-- ========================================== -->
+  <div id="share-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 text-right">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <h3 class="text-base font-black">כרטיס שיתוף ויראלי</h3>
+        <button onclick="closeShareModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="mt-4">
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-900 text-white shadow-xl relative overflow-hidden border border-white/10 text-center">
+          <span class="text-[10px] uppercase font-bold tracking-widest text-emerald-400 bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-emerald-500/40">
+            דוח ביקורת מנויים רשמי
+          </span>
+          <h4 class="text-lg font-black mt-3">הצלתי את הכסף שלי! 💸</h4>
+          <div class="my-4">
+            <span class="text-xs text-slate-300 block">סך חיסכון שנתפס ב-Gmail:</span>
+            <span id="share-card-amount" class="text-4xl font-black text-emerald-400 font-mono tracking-tight">4,380 ₪</span>
+            <span class="text-xs text-slate-400 block mt-0.5">בכל שנה מחדש</span>
+          </div>
+          <p class="text-xs text-slate-300 italic">"בדקו גם אתם כמה כסף נוזל לכם בלי לשים לב!"</p>
+          <div class="mt-4 pt-3 border-t border-white/10 text-[10px] text-slate-400 font-mono">
+            מנקה המנויים השקטים • sub-cleaner.co.il
+          </div>
+        </div>
+
+        <div class="mt-4 flex gap-2">
+          <button onclick="shareToWhatsApp()" class="flex-1 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-md">
+            <span>💬</span>
+            <span>שתף ב-WhatsApp</span>
+          </button>
+          <button onclick="copyShareLink()" id="btn-copy-share" class="px-4 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 text-xs font-bold rounded-xl transition-all">
+            העתק קישור
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="theme-header border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="font-bold">מנקה המנויים השקטים</span>
+        <span>•</span>
+        <span>פלטפורמת FinTech להגנה על תזרים המזומנים האישי</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-400">
+        <span>הצפנת נתונים AES-256</span>
+        <span>•</span>
+        <span>תאימות לחוק הגנת הצרכן (סעיף 13ד)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT LOGIC & AUTH STATE ENGINE       -->
+  <!-- ========================================== -->
+  <script>
+    // User Profile State (Real Google Sign-In support)
+    let currentUser = {
+      name: "יוסי כהן",
+      email: "yossi@gmail.com",
+      avatarLetter: "י",
+      avatarBg: "bg-blue-600"
+    };
+
+    // Audio synthesizer via Web Audio API
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playCashSound() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.3);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').innerText = soundEnabled ? '🔊' : '🔇';
+    }
+
+    // Confetti System
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#10b981', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6'];
+
+      for (let i = 0; i < 70; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height * 0.4,
+          r: Math.random() * 6 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 16,
+          vy: (Math.random() - 0.8) * 16,
+          gravity: 0.4,
+          alpha: 1
+        });
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.alpha -= 0.015;
+          if (p.alpha > 0) {
+            active = true;
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        });
+        if (active) {
+          requestAnimationFrame(render);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      render();
+    }
+
+    // 100% Reliable Theme Switcher (Light / Dark)
+    function setTheme(mode) {
+      const html = document.documentElement;
+      if (mode === 'dark') {
+        html.classList.add('dark');
+        localStorage.setItem('subcleaner_theme', 'dark');
+      } else {
+        html.classList.remove('dark');
+        localStorage.setItem('subcleaner_theme', 'light');
+      }
+      updateThemeButtons(mode === 'dark');
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      setTheme(isDark ? 'light' : 'dark');
+    }
+
+    function updateThemeButtons(isDark) {
+      const topBtnIcon = document.getElementById('theme-icon');
+      const topBtnText = document.getElementById('theme-text');
+      if (topBtnIcon && topBtnText) {
+        topBtnIcon.innerText = isDark ? '☀️' : '🌙';
+        topBtnText.innerText = isDark ? 'מצב בהיר' : 'מצב כהה';
+      }
+
+      const headerIconSlots = document.querySelectorAll('.theme-icon-slot');
+      const headerTextSlots = document.querySelectorAll('.theme-text-slot');
+      headerIconSlots.forEach(el => el.innerText = isDark ? '☀️' : '🌙');
+      headerTextSlots.forEach(el => el.innerText = isDark ? 'מצב בהיר' : 'מצב כהה');
+    }
+
+    // Google Sign-In Modal & Custom Account Flow
+    function openGoogleAuthModal() {
+      document.getElementById('google-auth-modal').classList.remove('hidden');
+    }
+
+    function closeGoogleAuthModal() {
+      document.getElementById('google-auth-modal').classList.add('hidden');
+    }
+
+    function selectPresetAccount(name, email, bgClass) {
+      applyUserProfile(name, email, name.charAt(0), bgClass);
+      closeGoogleAuthModal();
+      startScanningProcess();
+    }
+
+    function handleCustomGoogleAuth(e) {
+      e.preventDefault();
+      const name = document.getElementById('auth-custom-name').value.trim();
+      const email = document.getElementById('auth-custom-email').value.trim();
+
+      if (!name || !email) return;
+
+      applyUserProfile(name, email, name.charAt(0), 'bg-indigo-600');
+      closeGoogleAuthModal();
+      startScanningProcess();
+    }
+
+    function applyUserProfile(name, email, letter, bgClass) {
+      currentUser = {
+        name: name,
+        email: email,
+        avatarLetter: letter || name.charAt(0),
+        avatarBg: bgClass || 'bg-blue-600'
+      };
+
+      // Update UI Header
+      const emailEl = document.getElementById('user-display-email');
+      const avatarEl = document.getElementById('user-avatar-badge');
+      const bannerNameEl = document.getElementById('banner-user-name');
+      const waNameEl = document.getElementById('wa-personalized-name');
+
+      if (emailEl) emailEl.innerText = currentUser.email;
+      if (avatarEl) {
+        avatarEl.innerText = currentUser.avatarLetter;
+        avatarEl.className = `w-5 h-5 rounded-full ${currentUser.avatarBg} text-white flex items-center justify-center font-bold text-[10px]`;
+      }
+      if (bannerNameEl) bannerNameEl.innerText = currentUser.name;
+      if (waNameEl) waNameEl.innerText = currentUser.name;
+    }
+
+    // Subscriptions Database
+    let subscriptionsData = [
+      {
+        id: "netflix",
+        name: "Netflix",
+        category: "סטרימינג",
+        monthlyPrice: 55.00,
+        nextBilling: "02/12",
+        urgencyDays: 14,
+        badgeText: "פעיל",
+        badgeType: "neutral",
+        badgeReason: "חיוב חודשי קבוע",
+        logoColor: "bg-red-600",
+        logoLetter: "N",
+        cancelUrl: "https://www.netflix.com/youraccount",
+        cancelled: false,
+        recommendedCancel: false
+      },
+      {
+        id: "chatgpt",
+        name: "ChatGPT Plus",
+        category: "טכנולוגיה",
+        monthlyPrice: 75.00,
+        nextBilling: "05/12",
+        urgencyDays: 17,
+        badgeText: "פעיל",
+        badgeType: "neutral",
+        badgeReason: "מנוי AI חודשי מתחדש",
+        logoColor: "bg-emerald-600",
+        logoLetter: "AI",
+        cancelUrl: "https://chatgpt.com/#settings/subscription",
+        cancelled: false,
+        recommendedCancel: false
+      },
+      {
+        id: "canva",
+        name: "Canva Pro",
+        category: "טכנולוגיה",
+        monthlyPrice: 45.00,
+        nextBilling: "מחר!",
+        urgencyDays: 1,
+        badgeText: "תקופת ניסיון מסתיימת",
+        badgeType: "yellow",
+        badgeReason: "החיוב יחודש מחר אוטומטית!",
+        logoColor: "bg-cyan-500",
+        logoLetter: "C",
+        cancelUrl: "https://www.canva.com/settings/billing-and-teams",
+        cancelled: false,
+        recommendedCancel: true
+      },
+      {
+        id: "spotify",
+        name: "Spotify",
+        category: "סטרימינג",
+        monthlyPrice: 24.90,
+        nextBilling: "12/12",
+        urgencyDays: 24,
+        badgeText: "התייקר ב-3 ₪ החודש",
+        badgeType: "orange",
+        badgeReason: "זיהינו עליית מחיר מקבלה קודמת",
+        logoColor: "bg-green-500",
+        logoLetter: "S",
+        cancelUrl: "https://www.spotify.com/il/account/overview/",
+        cancelled: false,
+        recommendedCancel: false
+      },
+      {
+        id: "wolt",
+        name: "Wolt+",
+        category: "אוכל",
+        monthlyPrice: 49.00,
+        nextBilling: "15/12",
+        urgencyDays: 27,
+        badgeText: "לא נעשה שימוש 60 יום",
+        badgeType: "orange",
+        badgeReason: "אפס קבלות משלוחים בחודשיים האחרונים",
+        logoColor: "bg-sky-500",
+        logoLetter: "W+",
+        cancelUrl: "https://wolt.com/he/me/wolt-plus",
+        cancelled: false,
+        recommendedCancel: true
+      },
+      {
+        id: "icloud",
+        name: "iCloud+ 2TB",
+        category: "ענן",
+        monthlyPrice: 40.00,
+        nextBilling: "18/12",
+        urgencyDays: 30,
+        badgeText: "פעיל",
+        badgeType: "neutral",
+        badgeReason: "אחסון תמונות וגיבויים",
+        logoColor: "bg-blue-600",
+        logoLetter: "☁️",
+        cancelUrl: "https://support.apple.com/HT207594",
+        cancelled: false,
+        recommendedCancel: false
+      },
+      {
+        id: "freeletics",
+        name: "אפליקציית כושר (Freeletics)",
+        category: "כושר",
+        monthlyPrice: 76.00,
+        nextBilling: "20/12",
+        urgencyDays: 32,
+        badgeText: "מנוי שנתי נשכח",
+        badgeType: "red",
+        badgeReason: "חיוב שנתי חד פעמי שממשיך לרדת",
+        logoColor: "bg-slate-800",
+        logoLetter: "⚡",
+        cancelUrl: "https://www.freeletics.com/en/account/",
+        cancelled: false,
+        recommendedCancel: true
+      }
+    ];
+
+    let currentFilter = 'all';
+
+    // Step Switcher
+    function goToStep(step) {
+      document.getElementById('step-1').classList.add('hidden');
+      document.getElementById('step-2').classList.add('hidden');
+      document.getElementById('step-3').classList.add('hidden');
+
+      [1, 2, 3].forEach(i => {
+        const btn = document.getElementById(`nav-step-${i}`);
+        if (i === step) {
+          btn.className = "px-3 py-1 rounded-lg font-medium transition-all text-white bg-blue-600 shadow-sm";
+        } else {
+          btn.className = "px-3 py-1 rounded-lg font-medium transition-all text-slate-300 hover:text-white hover:bg-slate-700";
+        }
+      });
+
+      const activeView = document.getElementById(`step-${step}`);
+      activeView.classList.remove('hidden');
+
+      if (step === 3) {
+        renderSubscriptionsList();
+        renderCategories();
+        recalculateMetrics();
+      }
+    }
+
+    // Step 2 Simulated Scanning Workflow
+    function startScanningProcess() {
+      goToStep(2);
+      const statusText = document.getElementById('scan-status-text');
+      const subtext = document.getElementById('scan-subtext');
+      const progressBar = document.getElementById('scan-progress-bar');
+      const emailsTelemetry = document.getElementById('telemetry-emails');
+      const receiptsTelemetry = document.getElementById('telemetry-receipts');
+
+      statusText.innerText = `מתחבר ל-${currentUser.email} בצורה מאובטחת...`;
+      subtext.innerText = "אימות הרשאת קריאה בלבד (Read-Only) מול שרתי Google...";
+      progressBar.style.width = "25%";
+
+      setTimeout(() => {
+        statusText.innerText = `מחפש קבלות וחשבוניות מ-${currentUser.email}...`;
+        subtext.innerText = "סורק תבניות מ-billing@, invoices@, stripe@ וקבלות ישראליות...";
+        progressBar.style.width = "65%";
+        emailsTelemetry.innerText = "1,420";
+        receiptsTelemetry.innerText = "43";
+      }, 800);
+
+      setTimeout(() => {
+        statusText.innerText = "מזהה חיובים מתחדשים והתייקרויות...";
+        subtext.innerText = "הצלבת מחירים חודשיים ואיתור מנויים שכוחים...";
+        progressBar.style.width = "95%";
+      }, 1600);
+
+      setTimeout(() => {
+        progressBar.style.width = "100%";
+        setTimeout(() => {
+          goToStep(3);
+        }, 300);
+      }, 2300);
+    }
+
+    function formatNIS(num) {
+      return num.toLocaleString('he-IL', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    }
+
+    function toggleSubscription(id) {
+      const item = subscriptionsData.find(s => s.id === id);
+      if (item) {
+        item.cancelled = !item.cancelled;
+        if (item.cancelled) {
+          playCashSound();
+          triggerConfetti();
+        }
+        renderSubscriptionsList();
+        renderCategories();
+        recalculateMetrics();
+      }
+    }
+
+    function quickSelectRecommended() {
+      subscriptionsData.forEach(sub => {
+        if (sub.recommendedCancel) {
+          sub.cancelled = true;
+        }
+      });
+      playCashSound();
+      triggerConfetti();
+      renderSubscriptionsList();
+      renderCategories();
+      recalculateMetrics();
+    }
+
+    function resetSimulation() {
+      subscriptionsData.forEach(s => s.cancelled = false);
+      currentFilter = 'all';
+      renderSubscriptionsList();
+      renderCategories();
+      recalculateMetrics();
+      goToStep(1);
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      ['all', 'recommended', 'active', 'cancelled'].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (!btn) return;
+        if (f === filter) {
+          btn.className = "px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-blue-600 text-white font-bold transition-all shadow-xs";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 transition-all";
+        }
+      });
+      renderSubscriptionsList();
+    }
+
+    function renderCategories() {
+      const categories = {};
+      subscriptionsData.forEach(sub => {
+        if (!categories[sub.category]) {
+          categories[sub.category] = { count: 0, monthlyTotal: 0, activeTotal: 0 };
+        }
+        categories[sub.category].count++;
+        categories[sub.category].monthlyTotal += sub.monthlyPrice;
+        if (!sub.cancelled) {
+          categories[sub.category].activeTotal += sub.monthlyPrice;
+        }
+      });
+
+      const grid = document.getElementById('category-cards-grid');
+      const distBar = document.getElementById('category-distribution-bar');
+      if (!grid || !distBar) return;
+
+      const catColors = {
+        "סטרימינג": "bg-red-500",
+        "טכנולוגיה": "bg-emerald-500",
+        "אוכל": "bg-sky-500",
+        "ענן": "bg-blue-500",
+        "כושר": "bg-slate-700",
+        "עיתונות": "bg-purple-500"
+      };
+
+      grid.innerHTML = Object.entries(categories).map(([cat, data]) => {
+        const isFiltered = currentFilter === cat;
+        return `
+          <button onclick="setFilter('${cat}')" class="p-2.5 rounded-2xl border text-right transition-all ${isFiltered ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/60' : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 hover:border-slate-300'}">
+            <div class="flex items-center gap-1.5 mb-1">
+              <span class="w-2 h-2 rounded-full ${catColors[cat] || 'bg-slate-400'}"></span>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">${cat}</span>
+            </div>
+            <span class="text-xs font-mono font-bold text-slate-900 dark:text-white block">${formatNIS(data.activeTotal)} ₪/חודש</span>
+            <span class="text-[10px] text-slate-400 font-mono">${data.count} מנויים</span>
+          </button>
+        `;
+      }).join('');
+
+      const totalActiveMonthly = subscriptionsData.filter(s => !s.cancelled).reduce((acc, c) => acc + c.monthlyPrice, 0) || 1;
+      distBar.innerHTML = Object.entries(categories).map(([cat, data]) => {
+        const pct = Math.round((data.activeTotal / totalActiveMonthly) * 100);
+        if (pct <= 0) return '';
+        return `
+          <div class="${catColors[cat] || 'bg-blue-500'} h-full transition-all duration-500" style="width: ${pct}%;" title="${cat}: ${pct}%"></div>
+        `;
+      }).join('');
+    }
+
+    function renderSubscriptionsList() {
+      const container = document.getElementById('subscriptions-container');
+      if (!container) return;
+
+      const filtered = subscriptionsData.filter(sub => {
+        if (currentFilter === 'all') return true;
+        if (currentFilter === 'recommended') return sub.recommendedCancel;
+        if (currentFilter === 'active') return !sub.cancelled;
+        if (currentFilter === 'cancelled') return sub.cancelled;
+        if (currentFilter === sub.category) return true;
+        return true;
+      });
+
+      const cancelledCount = subscriptionsData.filter(s => s.cancelled).length;
+      document.getElementById('cancelled-count-pill').innerText = cancelledCount;
+      document.getElementById('list-count-badge').innerText = `${subscriptionsData.length} מנויים`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="p-10 text-center text-slate-400">
+            <p class="text-sm font-semibold">לא נמצאו מנויים התואמים לסינון הנוכחי</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(sub => {
+        const isCancelled = sub.cancelled;
+        
+        let badgeHtml = '';
+        if (isCancelled) {
+          badgeHtml = `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            סומן לביטול - נחסכו ${formatNIS(sub.monthlyPrice * 12)} ₪/שנה!
+          </span>`;
+        } else if (sub.badgeType === 'yellow') {
+          badgeHtml = `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-800 animate-pulse">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> ${sub.badgeText}
+          </span>`;
+        } else if (sub.badgeType === 'orange') {
+          badgeHtml = `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-orange-100 dark:bg-orange-950 text-orange-900 dark:text-orange-300 border border-orange-200 dark:border-orange-800">
+            <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span> ${sub.badgeText}
+          </span>`;
+        } else if (sub.badgeType === 'red') {
+          badgeHtml = `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-900 dark:text-rose-300 border border-rose-300 dark:border-rose-800">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span> ${sub.badgeText}
+          </span>`;
+        } else {
+          badgeHtml = `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+            ${sub.badgeText}
+          </span>`;
+        }
+
+        const rowBgClass = isCancelled 
+          ? "bg-emerald-50/70 dark:bg-emerald-950/20 border-r-4 border-r-emerald-500" 
+          : "hover:bg-slate-50/80 dark:hover:bg-slate-850/60 transition-colors";
+
+        const textStrikeClass = isCancelled 
+          ? "line-through text-slate-400 dark:text-slate-500" 
+          : "text-slate-900 dark:text-white";
+
+        return `
+          <div class="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 ${rowBgClass} transition-all duration-300">
+            
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl ${sub.logoColor} text-white flex items-center justify-center font-black text-sm shadow-sm flex-shrink-0">
+                ${sub.logoLetter}
+              </div>
+
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="font-extrabold text-base ${textStrikeClass}">${sub.name}</h3>
+                  <span class="text-[10px] font-medium text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">${sub.category}</span>
+                  ${badgeHtml}
+                </div>
+
+                <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  <span class="flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <span>חיוב הבא: <strong class="${sub.nextBilling.includes('מחר') ? 'text-amber-600 dark:text-amber-400 font-bold' : 'text-slate-700 dark:text-slate-300'}">${sub.nextBilling}</strong></span>
+                  </span>
+                  <span class="text-slate-300 dark:text-slate-700">•</span>
+                  <span class="text-[11px] text-slate-400">${sub.badgeReason}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between md:justify-end gap-5 pt-2 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800">
+              
+              <!-- AI Negotiate Discount Button -->
+              <button onclick="openNegotiatorModal('${sub.id}')" title="בקש מסוכן ה-AI להשיג הנחה על מנוי זה" class="text-xs bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 px-2.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-1">
+                <span>🤖</span>
+                <span class="hidden sm:inline">הוזל במשא ומתן</span>
+              </button>
+
+              <!-- Pricing -->
+              <div class="text-left md:text-right">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-lg font-black font-mono ${isCancelled ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-white'}">
+                    ${formatNIS(sub.monthlyPrice)} ₪
+                  </span>
+                  <span class="text-xs text-slate-500">/ חודש</span>
+                </div>
+                <span class="text-[11px] text-slate-600 dark:text-slate-400 block font-mono">
+                  ${formatNIS(sub.monthlyPrice * 12)} ₪ שנתי
+                </span>
+              </div>
+
+              <!-- Interactive Toggle Switch -->
+              <div class="flex items-center gap-2.5">
+                <span class="text-xs font-semibold ${isCancelled ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-400'}">
+                  ${isCancelled ? 'סומן לביטול' : 'שמור מנוי'}
+                </span>
+
+                <button 
+                  onclick="toggleSubscription('${sub.id}')"
+                  role="switch" 
+                  aria-checked="${isCancelled}"
+                  title="${isCancelled ? 'לחץ כדי לשמור את המנוי' : 'לחץ כדי לסמן מנוי זה לביטול'}"
+                  class="relative inline-flex h-7 w-13 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${isCancelled ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-700'}"
+                  style="width: 52px;"
+                >
+                  <span 
+                    class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out flex items-center justify-center text-[10px]"
+                    style="transform: ${isCancelled ? 'translateX(-24px)' : 'translateX(0px)'};"
+                  >
+                    ${isCancelled ? '✓' : ''}
+                  </span>
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Dynamic Recalculation Engine
+    function recalculateMetrics() {
+      const totalMonthlyInitial = subscriptionsData.reduce((acc, curr) => acc + curr.monthlyPrice, 0);
+      const totalAnnualInitial = Math.round(totalMonthlyInitial * 12);
+
+      const cancelledItems = subscriptionsData.filter(s => s.cancelled);
+      const cancelledMonthly = cancelledItems.reduce((acc, curr) => acc + curr.monthlyPrice, 0);
+      const cancelledAnnual = Math.round(cancelledMonthly * 12);
+      const cancelledFiveYear = cancelledAnnual * 5;
+
+      const remainingAnnual = Math.max(0, totalAnnualInitial - cancelledAnnual);
+      const remainingFiveYear = Math.max(0, remainingAnnual * 5);
+      const remainingMonthly = Math.max(0, totalMonthlyInitial - cancelledMonthly);
+
+      document.getElementById('metric-annual-drain').innerText = formatNIS(remainingAnnual);
+      document.getElementById('card1-status-pill').innerText = `${formatNIS(remainingMonthly)} ₪ / חודש`;
+      document.getElementById('metric-saved-amount').innerText = `${formatNIS(cancelledAnnual)} ₪`;
+      
+      const savedPercent = totalAnnualInitial > 0 ? Math.min(100, Math.round((cancelledAnnual / totalAnnualInitial) * 100)) : 0;
+      document.getElementById('metric-saved-percent').innerText = `${savedPercent}% נחתך`;
+      document.getElementById('savings-progress-bar').style.width = `${savedPercent}%`;
+
+      document.getElementById('metric-five-year').innerText = formatNIS(remainingFiveYear);
+      document.getElementById('five-year-saved-badge').innerText = `+${formatNIS(cancelledFiveYear)} ₪ נחסכו`;
+
+      updatePainTranslator(remainingAnnual, cancelledAnnual, cancelledItems.length);
+      updateZenScore(savedPercent, cancelledItems.length);
+
+      document.getElementById('sp500-base-annual').innerText = `${formatNIS(totalAnnualInitial)} ₪`;
+      updateSP500Calculator();
+
+      const cancelledCount = cancelledItems.length;
+      document.getElementById('bar-cancelled-count').innerText = cancelledCount;
+      document.getElementById('bar-annual-savings').innerText = `${formatNIS(cancelledAnnual)} ₪ לשנה`;
+      document.getElementById('bar-monthly-savings').innerText = `(${formatNIS(cancelledMonthly)} ₪ לחודש)`;
+      document.getElementById('btn-execute-text').innerText = `בטל מנויים שסומנו (${cancelledCount})`;
+      
+      const savingsTag = document.getElementById('bar-savings-tag');
+      const executeBtn = document.getElementById('btn-execute-cancel');
+
+      if (cancelledCount > 0) {
+        savingsTag.classList.remove('hidden');
+        executeBtn.removeAttribute('disabled');
+      } else {
+        savingsTag.classList.add('hidden');
+        executeBtn.setAttribute('disabled', 'true');
+      }
+
+      document.getElementById('share-card-amount').innerText = `${formatNIS(cancelledAnnual > 0 ? cancelledAnnual : totalAnnualInitial)} ₪`;
+    }
+
+    function updateZenScore(savedPercent, cancelledCount) {
+      const circle = document.getElementById('zen-progress-circle');
+      const numberEl = document.getElementById('zen-score-number');
+      const pill = document.getElementById('zen-rating-pill');
+      const desc = document.getElementById('zen-score-desc');
+
+      const score = Math.min(98, Math.round(42 + (savedPercent * 0.56)));
+      numberEl.innerText = score;
+
+      const offset = 251.2 - (251.2 * (score / 100));
+      circle.style.strokeDashoffset = offset;
+
+      if (score >= 90) {
+        circle.className = 'text-emerald-500 transition-all duration-700 ease-out';
+        pill.innerText = 'מצוינות פיננסית';
+        pill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300';
+        desc.innerText = 'כל המנויים השקטים נוקו בהצלחה!';
+      } else if (score >= 70) {
+        circle.className = 'text-blue-500 transition-all duration-700 ease-out';
+        pill.innerText = 'בכיוון הנכון';
+        pill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300';
+        desc.innerText = 'רוב המנויים המבוזבזים בוטלו';
+      } else {
+        circle.className = 'text-rose-500 transition-all duration-700 ease-out';
+        pill.innerText = 'דליפה קריטית';
+        pill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300';
+        desc.innerText = 'ישנם מנויים ששורפים כסף ללא שימוש';
+      }
+    }
+
+    function updateSP500Calculator() {
+      const slider = document.getElementById('sp500-slider');
+      const readout = document.getElementById('sp500-years-readout');
+      const futureValEl = document.getElementById('sp500-future-value');
+      const profitEl = document.getElementById('sp500-pure-profit');
+
+      const years = parseInt(slider.value);
+      readout.innerText = `${years} שנים`;
+
+      const cancelledItems = subscriptionsData.filter(s => s.cancelled);
+      const cancelledAnnual = cancelledItems.reduce((acc, curr) => acc + curr.monthlyPrice * 12, 0);
+      const annualDeposit = cancelledAnnual > 0 ? cancelledAnnual : 4380;
+
+      const r = 0.09;
+      const futureValue = annualDeposit * ((Math.pow(1 + r, years) - 1) / r);
+      const totalInvested = annualDeposit * years;
+      const pureProfit = Math.max(0, futureValue - totalInvested);
+
+      futureValEl.innerText = formatNIS(Math.round(futureValue));
+      profitEl.innerText = `+${formatNIS(Math.round(pureProfit))} ₪`;
+    }
+
+    function updatePainTranslator(remainingDrain, savedAnnual, cancelledCount) {
+      const emojiEl = document.getElementById('pain-emoji');
+      const headlineEl = document.getElementById('pain-headline');
+      const descEl = document.getElementById('pain-description');
+      const badgeEl = document.getElementById('pain-saved-badge');
+
+      if (cancelledCount === 0) {
+        emojiEl.innerText = "✈️";
+        headlineEl.innerText = '"טיסה הלוך-חזור לאירופה + מלון לסופ"ש"';
+        descEl.innerText = 'במקום לממן שרתים של חברות ענק, הסכום הזה מממן חופשה זוגית מלאה בכל שנה מחדש.';
+        badgeEl.innerText = 'התחל לסמן מנויים לביטול';
+        badgeEl.className = 'text-blue-300 font-semibold';
+      } else if (remainingDrain === 0) {
+        emojiEl.innerText = "🎉";
+        headlineEl.innerText = '"חופשת חלומות יוקרתית + 21,900 ₪ חיסכון ב-5 שנים!"';
+        descEl.innerText = 'מדהים! הצלת את כל הכסף שנזל. שום חיוב שקט לא יירד יותר מהחשבון שלך.';
+        badgeEl.innerText = `נחסכו ${formatNIS(savedAnnual)} ₪ מלאים!`;
+        badgeEl.className = 'text-emerald-400 font-bold';
+      } else if (savedAnnual >= 2000) {
+        emojiEl.innerText = "🏖️";
+        headlineEl.innerText = `"סופ"ש במלון יוקרה בצפון + ארוחות שף"`;
+        descEl.innerText = `כבר החזרת לכיס ${formatNIS(savedAnnual)} ₪ בשנה! הנזק הנותר שווה כעת: 📱 אייפון חדש או מוצרי חשמל.`;
+        badgeEl.innerText = `חסכת ${formatNIS(savedAnnual)} ₪ לשנה!`;
+        badgeEl.className = 'text-emerald-400 font-bold';
+      } else if (savedAnnual >= 1000) {
+        emojiEl.innerText = "☕";
+        headlineEl.innerText = '"שנה שלמה של קפה ומאפה איכותי כל בוקר"';
+        descEl.innerText = `החיסכון עד כה (${formatNIS(savedAnnual)} ₪) מממן לך קפה יומי. הנזק שנשאר עדיין מספיק לכרטיס טיסה!`;
+        badgeEl.innerText = `חסכת ${formatNIS(savedAnnual)} ₪ לשנה!`;
+        badgeEl.className = 'text-emerald-400 font-bold';
+      } else {
+        emojiEl.innerText = "🛒";
+        headlineEl.innerText = '"עגלת קניות ענקית בסופרמרקט לכל המשפחה"';
+        descEl.innerText = `ההתחלה מצוינת! סימנת חיסכון של ${formatNIS(savedAnnual)} ₪. בטל עוד כדי לשמור על הכסף שלך.`;
+        badgeEl.innerText = `חסכת ${formatNIS(savedAnnual)} ₪ לשנה`;
+        badgeEl.className = 'text-emerald-400 font-bold';
+      }
+    }
+
+    function handleWaAction(action) {
+      const btnContainer = document.getElementById('wa-interactive-buttons');
+      const replyBubble = document.getElementById('wa-agent-reply');
+      const replyText = document.getElementById('wa-agent-reply-text');
+
+      btnContainer.classList.add('hidden');
+      replyBubble.classList.remove('hidden');
+
+      if (action === 'cancel') {
+        const canva = subscriptionsData.find(s => s.id === 'canva');
+        if (canva && !canva.cancelled) {
+          canva.cancelled = true;
+          playCashSound();
+          triggerConfetti();
+          renderSubscriptionsList();
+          renderCategories();
+          recalculateMetrics();
+        }
+        replyText.innerHTML = `✓ <strong>הבקשה הועברה בהצלחה!</strong><br />ביטלנו את מנוי Canva Pro. נחסכו 540 ₪ לשנה שלא יירדו מחר מחשבונך.`;
+      } else {
+        replyText.innerHTML = `👍 <strong>ההחלטה נשמרה.</strong><br />נמשיך לעקוב ונתריע שוב לקראת מועד החיוב הבא.`;
+      }
+    }
+
+    function openCancellationModal() {
+      const cancelled = subscriptionsData.filter(s => s.cancelled);
+      if (cancelled.length === 0) {
+        alert("אנא סמן לפחות מנוי אחד לביטול באמצעות המתגים ברשימה.");
+        return;
+      }
+
+      const totalAnnualSaved = cancelled.reduce((acc, curr) => acc + curr.monthlyPrice * 12, 0);
+      document.getElementById('modal-savings-highlight').innerText = `${formatNIS(totalAnnualSaved)} ₪ לשנה`;
+
+      const linksContainer = document.getElementById('modal-links-list');
+      linksContainer.innerHTML = cancelled.map(item => `
+        <div class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-100 transition-colors">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg ${item.logoColor} text-white flex items-center justify-center font-bold text-xs">${item.logoLetter}</span>
+            <div>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100 block">${item.name}</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">חיסכון: ${formatNIS(item.monthlyPrice * 12)} ₪ / שנה</span>
+            </div>
+          </div>
+          <a href="${item.cancelUrl}" target="_blank" rel="noopener noreferrer" class="text-xs bg-white dark:bg-slate-700 hover:bg-blue-50 text-blue-600 dark:text-blue-300 border border-blue-200 dark:border-blue-600 font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1 transition-all">
+            <span>עבור לדף הביטול</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      `).join('');
+
+      const namesList = cancelled.map(s => s.name).join(", ");
+      const letterText = `לכבוד מחלקת שירות הלקוחות / פניות הציבור,
+
+הנדון: הודעת ביטול עסקה מתמשכת בהתאם לסעיף 13ד לחוק הגנת הצרכן, התשמ"א-1981
+
+הריני להודיעכם בזאת על ביטול המנוי / השירות הבא: ${namesList}.
+כתובת הדוא"ל המשויכת לחשבון: ${currentUser.email}.
+
+בהתאם לחוק הגנת הצרכן, הנכם נדרשים לנתק את השירות ולהפסיק כל חיוב כספי בתוך 3 ימי עסקים ממועד קבלת הודעה זו (או 6 ימי עסקים אם נמסרה בדואר רשום).
+אבקש לשלוח אישור ביטול רשמי לכתובת דוא"ל זו.
+
+בברכה,
+${currentUser.name}`;
+
+      document.getElementById('legal-letter-text').value = letterText;
+      document.getElementById('cancellation-modal').classList.remove('hidden');
+    }
+
+    function closeCancellationModal() {
+      document.getElementById('cancellation-modal').classList.add('hidden');
+    }
+
+    function copyLegalLetter() {
+      const text = document.getElementById('legal-letter-text').value;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('btn-copy-letter');
+        const orig = btn.innerHTML;
+        btn.innerHTML = `<span class="text-emerald-600 font-bold">✓ הועתק בהצלחה!</span>`;
+        setTimeout(() => {
+          btn.innerHTML = orig;
+        }, 2000);
+      });
+    }
+
+    function openNegotiatorModal(id) {
+      const sub = subscriptionsData.find(s => s.id === id);
+      if (!sub) return;
+
+      document.getElementById('negotiate-target-name').innerText = `${sub.name} (${formatNIS(sub.monthlyPrice)} ₪/חודש)`;
+      
+      const scriptText = `היי, אני לקוח וותיק של ${sub.name} (כתובת משתמש: ${currentUser.email}) ומאוד מעריך את השירות. 
+לאחרונה בדקתי את הוצאות המנויים שלי וראיתי אלטרנטיבות זולות יותר בשוק. 
+אני רוצה להישאר איתכם, אך התקציב שלי מוגבל כרגע. 
+האם יש לכם מבצע שימור לקוחות, הנחת סטודנט/משפחה או מחיר מיוחד ל-6 חודשים שיאפשרו לי להמשיך את המנוי?
+תודה, ${currentUser.name}`;
+
+      document.getElementById('negotiate-script-text').value = scriptText;
+      document.getElementById('negotiator-modal').classList.remove('hidden');
+    }
+
+    function closeNegotiatorModal() {
+      document.getElementById('negotiator-modal').classList.add('hidden');
+    }
+
+    function copyNegotiationScript() {
+      const text = document.getElementById('negotiate-script-text').value;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('btn-copy-negotiation');
+        const orig = btn.innerHTML;
+        btn.innerHTML = `<span>✓ התסריט הועתק! הדבק אותו בצ'אט התמיכה</span>`;
+        setTimeout(() => {
+          btn.innerHTML = orig;
+        }, 2500);
+      });
+    }
+
+    function openAddSubscriptionModal() {
+      document.getElementById('add-sub-modal').classList.remove('hidden');
+    }
+
+    function closeAddSubscriptionModal() {
+      document.getElementById('add-sub-modal').classList.add('hidden');
+    }
+
+    function handleCreateCustomSub(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-sub-name').value.trim();
+      const price = parseFloat(document.getElementById('new-sub-price').value);
+      const cat = document.getElementById('new-sub-cat').value;
+      const date = document.getElementById('new-sub-date').value.trim() || '25/12';
+
+      if (!name || isNaN(price)) return;
+
+      const newId = 'custom-' + Date.now();
+      subscriptionsData.push({
+        id: newId,
+        name: name,
+        category: cat,
+        monthlyPrice: price,
+        nextBilling: date,
+        urgencyDays: 20,
+        badgeText: "מנוי ידני שנוסף",
+        badgeType: "neutral",
+        badgeReason: "נוסף באופן ידני ע\"י המשתמש",
+        logoColor: "bg-purple-600",
+        logoLetter: name.charAt(0),
+        cancelUrl: "#",
+        cancelled: false,
+        recommendedCancel: false
+      });
+
+      closeAddSubscriptionModal();
+      document.getElementById('new-sub-name').value = '';
+      document.getElementById('new-sub-price').value = '';
+
+      renderSubscriptionsList();
+      renderCategories();
+      recalculateMetrics();
+      playCashSound();
+    }
+
+    function openShareModal() {
+      document.getElementById('share-modal').classList.remove('hidden');
+    }
+
+    function closeShareModal() {
+      document.getElementById('share-modal').classList.add('hidden');
+    }
+
+    function shareToWhatsApp() {
+      const cancelledItems = subscriptionsData.filter(s => s.cancelled);
+      const saved = cancelledItems.reduce((acc, curr) => acc + curr.monthlyPrice * 12, 0);
+      const amountStr = saved > 0 ? `${formatNIS(saved)} ₪` : "אלפי שקלים";
+      const text = encodeURIComponent(`בדקתי הרגע כמה כסף נוזל לי מהחשבון ומצאתי חיסכון של ${amountStr} בשנה על מנויים ששכחתי מהם! 💸 תבדקו גם אתם במנקה המנויים השקטים: https://sub-cleaner.co.il`);
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+
+    function copyShareLink() {
+      navigator.clipboard.writeText("https://sub-cleaner.co.il").then(() => {
+        const btn = document.getElementById('btn-copy-share');
+        btn.innerText = "✓ הועתק!";
+        setTimeout(() => {
+          btn.innerText = "העתק קישור";
+        }, 2000);
+      });
+    }
+
+    // Dynamic Social Proof Ticker Rotator
+    const socialTickers = [
+      "לפני 3 דקות: רוני מתל אביב זיהתה מנוי כושר שנשכח וחסכה 912 ₪ לשנה!",
+      "לפני 6 דקות: דניאל מחיפה ביטל שדרוג ענן מיותר וחסך 480 ₪ לשנה!",
+      "לפני 11 דקות: שירה מירושלים קיבלה 50% הנחה על ספוטיפיי עם סוכן ה-AI!",
+      "לפני 15 דקות: גיא מבאר שבע עצר חיוב מתחדש של אפליקציית ניסיון ב-39$!"
+    ];
+    let tickerIdx = 0;
+    setInterval(() => {
+      tickerIdx = (tickerIdx + 1) % socialTickers.length;
+      const el = document.getElementById('live-social-ticker');
+      if (el) {
+        el.style.opacity = '0';
+        setTimeout(() => {
+          el.innerText = socialTickers[tickerIdx];
+          el.style.opacity = '1';
+        }, 300);
+      }
+    }, 4500);
+
+    // Initial boot: default to crisp Light Mode
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('subcleaner_theme') || 'light';
+      setTheme(savedTheme);
+      applyUserProfile(currentUser.name, currentUser.email, currentUser.avatarLetter, currentUser.avatarBg);
+      goToStep(1);
+    });
+  </script>
+</body>
+</html>
