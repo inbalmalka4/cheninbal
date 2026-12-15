@@ -113,7 +113,7 @@
       <div class="mb-6 bg-gradient-to-l from-rose-50 via-amber-50 to-orange-50 border-r-4 border-rose-500 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
           <h3 class="text-sm font-bold text-slate-900">אזהרת חיוב מיידית: זוהו 3 מנויים בסיכון גבוה</h3>
-          <p class="text-xs text-slate-600 mt-0.5">תקופת הניסיון ב-Canva Pro מסתיימת מחר, Wolt+ לא נוצל 60 יום, ו-Freeletics עומד להתחדש אוטומטית.</p>
+          <p class="text-xs text-slate-600 mt-0.5">תקופת הניסיון ב-Canva Pro מסתיימת בקרוב, Wolt+ לא נוצל 60 יום, ו-Freeletics עומד להתחדש אוטומטית.</p>
         </div>
         <button onclick="quickSelectRecommended()" class="whitespace-nowrap text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2 rounded-xl">סמן 3 מומלצים לביטול בלחיצה אחת</button>
       </div>
@@ -188,10 +188,26 @@
               <h2 class="text-lg font-black text-slate-900">רשימת המנויים שאותרו ("The Hit List")</h2>
               <span id="list-count-badge" class="text-xs font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full font-mono">7 מנויים</span>
             </div>
-            <p class="text-xs text-slate-500 mt-0.5">סמן באמצעות המתג שירותים שתרצה לבטל או להפסיק. הנתונים מתעדכנים מיידית.</p>
+            <p class="text-xs text-slate-500 mt-0.5">סנן לפי סטטוס או לפי חודש החיוב הבא וסמן שירותים לביטול.</p>
           </div>
 
-          <div class="flex items-center gap-1.5 overflow-x-auto text-xs font-medium">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+            <select id="month-filter-select" onchange="setMonthFilter(this.value)" aria-label="סינון לפי חודש חיוב" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold">
+              <option value="all">כל החודשים</option>
+              <option value="01">ינואר (01)</option>
+              <option value="02">פברואר (02)</option>
+              <option value="03">מרץ (03)</option>
+              <option value="04">אפריל (04)</option>
+              <option value="05">מאי (05)</option>
+              <option value="06">יוני (06)</option>
+              <option value="07">יולי (07)</option>
+              <option value="08">אוגוסט (08)</option>
+              <option value="09">ספטמבר (09)</option>
+              <option value="10">אוקטובר (10)</option>
+              <option value="11">נובמבר (11)</option>
+              <option value="12">דצמבר (12)</option>
+            </select>
+
             <button onclick="setFilter('all')" id="filter-all" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white font-bold">הכל (7)</button>
             <button onclick="setFilter('recommended')" id="filter-recommended" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700">מומלץ לבטל (3)</button>
             <button onclick="setFilter('active')" id="filter-active" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700">פעילים (4)</button>
@@ -261,6 +277,18 @@
     ];
 
     let currentFilter = 'all';
+    let selectedMonth = 'all';
+
+    function extractMonthFromBilling(nextBilling) {
+      if (!nextBilling || !nextBilling.includes('/')) return null;
+      const parts = nextBilling.split('/');
+      return parts[1] ? parts[1].padStart(2, '0') : null;
+    }
+
+    function setMonthFilter(month) {
+      selectedMonth = month;
+      renderSubscriptionsList();
+    }
 
     function getSubscriptionTotals() {
       const totalMonthly = subscriptionsData.reduce((acc, sub) => acc + Number(sub.monthlyPrice || 0), 0);
@@ -326,6 +354,9 @@
     function resetSimulation() {
       subscriptionsData.forEach(s => s.cancelled = false);
       currentFilter = 'all';
+      selectedMonth = 'all';
+      const monthSelect = document.getElementById('month-filter-select');
+      if (monthSelect) monthSelect.value = 'all';
       renderSubscriptionsList();
       recalculateMetrics();
       goToStep(1);
@@ -349,17 +380,20 @@
       if (!container) return;
 
       const filtered = subscriptionsData.filter(sub => {
-        if (currentFilter === 'recommended') return sub.recommendedCancel;
-        if (currentFilter === 'active') return !sub.cancelled;
-        if (currentFilter === 'cancelled') return sub.cancelled;
-        return true;
+        const matchesStatus =
+          currentFilter === 'recommended' ? sub.recommendedCancel :
+          currentFilter === 'active' ? !sub.cancelled :
+          currentFilter === 'cancelled' ? sub.cancelled : true;
+        const matchesMonth =
+          selectedMonth === 'all' || extractMonthFromBilling(sub.nextBilling) === selectedMonth;
+        return matchesStatus && matchesMonth;
       });
 
       document.getElementById('cancelled-count-pill').innerText = subscriptionsData.filter(s => s.cancelled).length;
       document.getElementById('list-count-badge').innerText = `${filtered.length} מנויים`;
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="p-10 text-center text-slate-400"><p class="text-sm font-semibold">לא נמצאו מנויים התואמים לסינון הנוכחי</p></div>`;
+        container.innerHTML = `<div class="p-10 text-center text-slate-400"><p class="text-sm font-semibold">לא נמצאו מנויים לחודש או לסינון שנבחרו</p></div>`;
         return;
       }
 
